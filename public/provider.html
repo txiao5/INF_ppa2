@@ -1,0 +1,27 @@
+<head>
+    <title>Provider Portal</title>
+</head>
+
+<body>
+    <a href="/">Back to Home</a>
+    <h1>Provider Dashboard</h1>
+
+    <script>
+        async function loadSlots() {
+            const response = await fetch("/api/slots");
+            const data = await response.json();
+
+            console.log(data);
+
+            data.forEach(slot => {
+                const p = document.createElement("p");
+                p.textContent = `Slot #${slot.id}: ${slot.startTime} - ${slot.endTime} (${slot.status})`;
+                document.body.appendChild(p);
+            });
+        }
+
+        loadSlots();
+    </script>
+</body>
+
+</html>
